@@ -16,53 +16,27 @@
 # %% [markdown]
 # # 02 — Data clean
 #
-# This notebook tidies the raw data from `data/raw/` into an analysis-ready
-# format in `data/clean/`. Document every transformation: filters, renames,
-# joins, deduplications, projections, etc. The cleaned data is what the
-# analysis notebook consumes.
+# Reduces the records to **sites**: unique coordinates, each with its number of
+# records. Bousquin (2021) also indexes sample sites, not individual measurements.
+# Coordinates are used exactly as OBIS serves them, with no rounding.
 
 # %%
 from pathlib import Path
 
 import pandas as pd
 
-# %%
-RAW_DIR = Path("../data/raw")
 CLEAN_DIR = Path("../data/clean")
 CLEAN_DIR.mkdir(parents=True, exist_ok=True)
-
-# %% [markdown]
-# ## Load raw data
+WEST, SOUTH, EAST, NORTH = -11.0, 48.0, -4.0, 53.0
 
 # %%
-# Replace with your actual file(s):
-# raw = pd.read_csv(RAW_DIR / "dataset.csv")
-# Or for NetCDF: ds = xr.open_dataset(RAW_DIR / "dataset.nc")
-raw = None
+records = pd.read_parquet("../data/raw/obis_celtic_sea_2020h1.parquet")
+coords = records.rename(columns={"decimalLongitude": "lon", "decimalLatitude": "lat"})
+inside = coords["lon"].between(WEST, EAST) & coords["lat"].between(SOUTH, NORTH)
+print(f"{(~inside).sum()} of {len(coords):,} records dropped as missing or outside the box")
 
-# %% [markdown]
-# ## Apply cleaning steps
-#
-# Document each step. Common patterns:
-#
-# - Filter by date range, region, or quality flag.
-# - Rename columns to a stable schema.
-# - Coerce dtypes.
-# - Drop or impute missing values, with a recorded count.
-# - Join external lookup tables (e.g. species → genus).
-
-# %%
-# Example skeleton:
-# clean = (
-#     raw
-#     .pipe(lambda df: df[df["year"].between(2000, 2020)])
-#     .rename(columns={"raw_col": "clean_col"})
-#     .dropna(subset=["clean_col"])
-# )
-
-# %% [markdown]
-# ## Persist clean data
-
-# %%
-# Example: clean.to_parquet(CLEAN_DIR / "dataset.parquet")
-# print(f"Wrote {len(clean):,} rows to {CLEAN_DIR / 'dataset.parquet'}")
+sites = coords[inside].groupby(["lon", "lat"]).size().rename("records").reset_index()
+assert sites["records"].sum() == inside.sum()
+sites.to_parquet(CLEAN_DIR / "sites.parquet", index=False)
+print(f"{len(sites):,} sites holding {sites['records'].sum():,} records")
+sites.describe()

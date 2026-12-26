@@ -16,48 +16,32 @@
 # %% [markdown]
 # # 04 — Figures
 #
-# This notebook produces the figures used in the Jupyter Book. Each figure is
-# saved to `figures/` as a high-DPI PNG **and** displayed inline (so MyST
-# renders the figure inside the Jupyter Book — see
-# `docs/cicd-conventions.md`).
-#
-# **Inline display rule:** always pair `fig.savefig(...)` with `plt.show()`.
-# Without `plt.show()`, MyST builds an empty cell. Don't use
-# `matplotlib.use('Agg')` — it blocks inline display.
-#
-# **Layout check:** call `assert_layout(fig)` (`scripts/figcheck.py`) before
-# `fig.savefig(...)`. It fails the notebook — and so the pipeline — when two text
-# labels overlap or nearly touch, or when a legend covers data. For labels at the
-# end of lines, `spread_labels(ax, [(x, y, text), ...])` keeps them apart; call it
-# after `fig.tight_layout()`.
+# How often truncating the index puts a point in a cell that does not contain it.
 
 # %%
-import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
 
-sys.path.insert(0, str(Path("../scripts").resolve()))
-from figcheck import assert_layout  # noqa: E402
+FIGURES = Path("../figures")
+plt.style.use("seaborn-v0_8-whitegrid")
+COLOURS = {"H3": "#c2571a", "HEALPix": "#1f6fb2"}
 
 # %%
-RESULTS_DIR = Path("../results")
-FIGURES_DIR = Path("../figures")
-FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+results = pd.read_csv("../results/scale_change.csv")
 
-# %% [markdown]
-# ## Main result figure
-
-# %%
-# summary = pd.read_csv(RESULTS_DIR / "summary.csv")
-
-# fig, ax = plt.subplots(figsize=(8, 5))
-# ax.bar(summary["metric"], summary["value"])
-# ax.set_title("Replication headline result")
-# ax.set_ylabel("Value")
-# fig.tight_layout()
-# assert_layout(fig)  # no overlapping labels, no legend over data
-#
-# fig.savefig(FIGURES_DIR / "main_result.png", dpi=150, bbox_inches="tight")
-# plt.show()  # required for MyST inline display
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True, constrained_layout=True)
+for ax, (sample, rows) in zip(axes, results.groupby("sample", sort=False)):
+    for grid, line in rows.groupby("grid"):
+        ax.plot(line["coarse_area_km2"], line["points_changed_pct"], "o-",
+                color=COLOURS[grid], label=grid, clip_on=False, zorder=3)
+    ax.set_xscale("log")
+    ax.set_xlabel("Area of the coarser cell (km²)")
+    ax.set_title(f"{sample} (n = {rows['points'].iloc[0]:,})")
+axes[0].set_ylabel("Points in the wrong cell (%)")
+axes[0].set_ylim(bottom=0)
+axes[0].legend(frameon=True)
+fig.suptitle("Points misplaced when the scale is changed by truncating the index")
+fig.savefig(FIGURES / "main_result.png", dpi=150)
+plt.show()

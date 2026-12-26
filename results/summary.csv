@@ -1,0 +1,5 @@
+sample,grid,fine_scale,coarse_scale,coarse_area_km2,points,points_changed,points_changed_pct,records_changed_pct,fine_cells,fine_cells_changed,coarse_cells,coarse_cells_wrong_count
+OBIS sites,H3,11,10,0.01504750190766435,1790,129,7.206703910614524,5.98470991041696,1574,118,1436,223
+OBIS sites,HEALPix,17,16,0.009896575584309175,1790,0,0.0,0.0,1576,0,1482,0
+uniform points,H3,11,10,0.01504750190766435,1000000,71598,7.1598,7.1598,996126,71585,973632,142410
+uniform points,HEALPix,17,16,0.009896575584309175,1000000,0,0.0,0.0,995497,0,982377,0
