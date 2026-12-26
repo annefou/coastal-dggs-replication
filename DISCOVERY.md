@@ -147,30 +147,25 @@ State this honestly in the Outcome; do not let it drift into a claim.
    is done; say that the other half is out of scope rather than implying coverage.
 3. **Line data integration.** No source. Bousquin used NOAA CUSP.
 
-## Corrections to the template's own DOMAIN.md
+## healpix-geo traps
 
-`DOMAIN.md` ships a healpix-geo example that does not match the library:
+`DOMAIN.md` used to ship a `healpix-geo` example that could not run: it called an `ang2pix` and a
+`pix2ang` that do not exist, and `docs/eopf-zarr-conversion.md` passed a `level=` keyword and a
+lowercase `"wgs84"` that both raise. That is fixed upstream
+(ScienceLiveHub/forrt-replication-template#47, merged 26 December 2026) and the fix has been
+copied into this repo, so `DOMAIN.md` here is correct and documents the traps itself.
 
-```python
-hg.ang2pix(nside, lon, lat, nest=True)     # WRONG -- no such function
-```
+Keeping them here too, because each is silent or near-silent and two have already cost real time:
 
-There is no `ang2pix` / `pix2ang` in `healpix-geo`. The real API is
-
-```python
-from healpix_geo import nested
-nested.lonlat_to_healpix(lon, lat, depth, ellipsoid="WGS84")
-nested.healpix_to_lonlat(cell_ids, depth, ellipsoid="WGS84")
-```
-
-Two further traps, both of which have already caused real bugs:
-
-- **Resolution is `depth`, not `nside`** (`nside = 2**depth`).
-- **`healpix_to_lonlat` returns longitude in [0, 360)**, not [-180, 180). Converting cells back to
-  a grid specified in [-180, 180) without wrapping silently drops everything west of Greenwich.
-  This cost a day in `healpix-connector` (`ices.py`, fixed in PR #12) and the failure was invisible
-  because the function returns "" for a cell genuinely outside its grid.
-- The default ellipsoid is `"sphere"`. Pass `ellipsoid="WGS84"` explicitly, every time.
+- Resolution is **`depth`**, not `nside` (`nside = 2**depth`). Both are plain ints, so a mix-up
+  raises nothing.
+- The default is **`ellipsoid="sphere"`**. Omitting `ellipsoid="WGS84"` does not raise, it returns
+  a *different cell*: at 7.5W 50N depth 10, sphere gives 3534306 and WGS84 gives 3534282. It is
+  also case-sensitive, so `"wgs84"` raises.
+- **`healpix_to_lonlat` returns longitude in [0, 360).** Fed to a grid specified in [-180, 180)
+  it silently drops everything west of Greenwich. This cost a day in `healpix-connector`
+  (`ices.py`, PR #12), and the failure was invisible because the function returns "" for a cell
+  genuinely outside its grid.
 
 ## Next, in a fresh agent session inside this repo
 
