@@ -2,13 +2,13 @@
 
 > This is a working scratchpad for the paper-analysis phase. The output of this file feeds the Quote / AIDA / Claim drafts. It is not itself a nanopub.
 
-**Reference paper:** {{PAPER_TITLE}}
+**Reference paper:** Discrete Global Grid Systems as scalable geospatial frameworks for characterizing coastal environments
 
-**DOI:** {{PAPER_DOI}}
+**DOI:** 10.1016/j.envsoft.2021.105210
 
 **Authors:** _add._
 
-**Year:** {{PAPER_YEAR}}
+**Year:** 2021
 
 ## Headline claim
 

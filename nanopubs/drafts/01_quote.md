@@ -19,7 +19,7 @@
 Format: starts with `10.` — bare DOI, **NOT** `https://doi.org/...` form.
 
 ```
-{{PAPER_DOI}}
+10.1016/j.envsoft.2021.105210
 ```
 
 ### Quote mode (radio button)
