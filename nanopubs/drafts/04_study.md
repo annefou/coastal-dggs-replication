@@ -21,7 +21,7 @@ coastal-dggs-healpix-replication
 Human-readable title.
 
 ```
-HEALPix on WGS84 as a coastal DGGS framework: scale-change exactness against Bousquin (2021)
+Changing scale by cell index in H3 and HEALPix: a Celtic Sea replication of Bousquin (2021)
 ```
 
 <!-- field: type -->
@@ -46,25 +46,17 @@ URI of the Claim published in step 03. Pull from `nanopubs/PUBLISHED.md`.
 The **scope** of the claim being tested. Which aspect, what's in/out of scope. NOT methodology. NOT results. See `docs/pico-study-outcome-levels.md`.
 
 ```
-Two of the three comparison criteria, with the third only partly in scope.
+One finding from section 3.4 of Bousquin (2021): that changing scale in an aperture-7 hexagonal
+grid by truncating the cell index can assign data to a parent cell that does not contain the
+original coordinate. The paper tests this in Tampa Bay by moving sample sites from H3 resolution
+11 to resolution 10, and derives the geometric non-congruence behind it.
 
-Replicated in full: that a DGGS is an effective framework for aggregating coastal data to the
-scales of existing reporting frameworks, and the efficiency claim about moving between scales.
-The latter is the sharper target, because Bousquin publishes a figure for it that can be met
-directly. Aperture-7 hexagons are not congruent between scales, so 14.375 percent of a parent's
-area is non-congruent with its children, and truncating the index changed 97 hexagon assignments
-in Tampa Bay relative to re-indexing the coordinates, 5 percent of the 1904 hexagons at scale 10.
-He rules index-based scaling out for dggridR's aperture-4 entirely, at about 43 percent.
+In scope: whether the same effect appears in H3 for a different region and different data, and
+whether it appears in HEALPix, a grid the paper did not test and whose cells nest exactly.
 
-Replicated in part: that a DGGS can network units across the land-sea interface, for the marine
-side only. Open water, passages across shared cell edges, and connected basins are demonstrated
-on real coastlines. The watershed side, networking coastal units as downstream of river
-catchments, is not, because no river network reachable to us carries a licence permitting a
-redistributable derivative.
-
-Not replicated: the integration of line data, for which we have no source; the data interpolation
-section; and the comparison of dggridR against H3, since neither is the system under test.
-Bousquin's finding that H3 identifies neighbours efficiently is not contested and should stand.
+Out of scope: matching hexagon areas to existing reporting frameworks, networking units across
+the land-sea interface, line and grid data, interpolation, dggridR, and computational cost.
+The paper's finding that H3 identifies neighbours efficiently is not tested or contested.
 ```
 
 <!-- field: methodology -->
@@ -73,31 +65,22 @@ Bousquin's finding that H3 identifies neighbours efficiently is not contested an
 The **method** in plain prose. Read `notebooks/03_analysis.py` and any config files first. NOT exact numerical results.
 
 ```
-A different grid family, a different region and different data, so the test is
-independent rather than a re-run.
+Positions are OBIS occurrence records for the Celtic Sea and surrounding coasts, 11W to 4W and 48N
+to 53N, January to June 2020, reduced to unique coordinates (sites). A second sample of one
+million points, drawn uniformly by area over the same box with a fixed seed, measures the
+geometry independently of where people sampled.
 
-Grid: HEALPix in NESTED ordering on the WGS84 ellipsoid, via healpix-geo, at depths 9 to 13.
-Region: the Celtic Sea with the Bristol Channel and Lough Derg, 11W to 4W and 48N to 53N. Data:
-OBIS occurrence records; Natural Earth 10m ocean and lakes as open water; EMODnet fishing
-intensity; CHELSA bioclimatic layers; and ICES statistical rectangles, ICES ecoregions and the
-EEA reference grid as the existing frameworks to aggregate onto.
+Each point is indexed at a fine scale and then given a coarser cell in two ways: by truncating
+the fine cell's index, and by indexing the original coordinates again at the coarser scale. A
+point counts as changed when the two cells differ.
 
-Scale change is tested by computing the same field at every depth two ways: rolled up by
-parent = cell >> 2, and rebuilt from the source at each depth, with every depth binned from one
-sample lattice so the hierarchy is isolated from the sampling. The quantity reported is the
-relative difference between them, which is Bousquin's non-congruence question asked of HEALPix.
+This is done for H3 (h3-py), from resolution 11 to each of resolutions 10 to 6, and for HEALPix in
+NESTED ordering on the WGS84 ellipsoid (healpix-geo), from depth 17 to each of depths 16 to 10,
+where truncation is a two-bit shift per level. Depth 17 is close to H3 resolution 11 in cell area.
 
-Land-sea connectivity uses healpix-analyse's obstacles module rather than new code:
-open_fraction_from_polygons for the sea share of each cell, passages_from_polygons for the
-graph's edges, which join two cells only where open water meets their shared edge, and
-reachable_leaves for connected basins.
-
-Adjacency isotropy is measured as the ratio of the largest to the smallest distance from a cell's
-centre to its edge neighbours, swept over all longitudes and depths 6 to 13, for HEALPix, H3 and a
-regular lon/lat grid at matched cell area.
-
-Every figure is produced by a committed script that writes its result to JSON, so each is
-re-runnable rather than quoted.
+Reported for each scale: the share of points changed, the share of records changed, the number of
+occupied fine cells holding a changed point, and the number of coarse cells whose point count
+comes out wrong. The code is in notebooks/01 to 04 and runs through the Snakefile.
 ```
 
 <!-- field: deviation -->
@@ -106,22 +89,19 @@ re-runnable rather than quoted.
 What's different from the original method. Verify against the actual code, don't guess.
 
 ```
-HEALPix was not among the systems Bousquin compared, which were dggridR and H3.
-Adding it is the point of the replication, not an oversight corrected.
+The region and data differ: Celtic Sea OBIS occurrence positions replace Tampa Bay water
+temperature sites from the Water Quality Portal. The Tampa Bay analysis is not re-run.
 
-The region and data differ entirely. Bousquin used Tampa Bay, Water Quality Portal point
-temperatures, NOAA CUSP shoreline and MUR sea surface temperature. There is no European equivalent
-of NHDPlus and its PlusFlow table, so ICES statistical rectangles, ICES ecoregions and the EEA
-reference grid stand in as the existing frameworks, and connectivity is derived geometrically from
-coastlines rather than read from a catchment flow table.
+HEALPix is added. The paper compared H3 and dggridR, and did not index-scale dggridR's aperture-4
+hexagons. dggridR is not tested here.
 
-Two axes are added that Bousquin measured but did not use for comparison. He reports H3's
-scale-change non-congruence as a caveat; here it becomes a comparison axis, because a grid exists
-for which it is zero. And a regular lon/lat grid is included as a baseline, which he omits,
-although it is the grid most biodiversity and climate data actually ships on.
+The paper reports the number of hexagon assignments changed. Here the main measure is the share of
+points changed, so the two percentages are not directly comparable. Uniform random points are
+added so that the geometric share can be compared with the paper's own geometric figure.
 
-Connectivity is characterised geometrically. Whether the adjacency anisotropy changes a flow
-model's answer is not demonstrated, and the study says so rather than implying it.
+The paper covers one step, resolution 11 to 10. Larger jumps from the same fine scale are added.
+
+H3 uses h3-py 4 rather than 3.6.4, whose h3_to_parent is now named cell_to_parent.
 ```
 
 <!-- field: keyword -->

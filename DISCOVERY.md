@@ -136,6 +136,10 @@ HEALPix avoids it; not `disputes`, because Bousquin's findings stand as measured
 neighbour-identification result is explicitly **not contested**: H3 is the most isotropic of the
 three grids tested, and the replication says so.
 
+**Scope narrowed on 26 December 2026.** This chain now covers the scale-change finding only, which
+is what its Quote and AIDA state, and `04_study.md` describes only what `notebooks/` runs.
+Connectivity, adjacency and reporting-grid delivery belong to the second Claim.
+
 ## What is NOT yet demonstrated
 
 State this honestly in the Outcome; do not let it drift into a claim.
@@ -181,8 +185,8 @@ Keeping them here too, because each is silent or near-silent and two have alread
    (`10.1559/152304003100011090`), verdict Validated / HighConfidence, CiTO `extends`. Its
    `limitations` field names the open parts verbatim, and this replication closes two of them.
 5. Reuse the measurements above rather than recomputing them.
-6. **Once `notebooks/` exists, add a test that the three healpix-geo traps cannot recur in our
-   own code.** The upstream template now checks that its *docs* teach a real API
+6. **Done, `tests/test_healpix_calls.py`: a test that the three healpix-geo traps cannot recur in
+   our own code.** The upstream template now checks that its *docs* teach a real API
    (`scripts/check_doc_apis.py`, ScienceLiveHub/forrt-replication-template#48 and #49), but that
    is maintainer tooling for the template's docs and was deliberately **not** copied here: its CI
    job is hard-guarded to the template repo, so it would never run, and the pixi environment it
