@@ -70,6 +70,7 @@ jobs:
 
       - name: Build MyST site
         if: steps.guard.outputs.ready == 'true'
+        timeout-minutes: 5  # a theme/mystmd mismatch hangs instead of failing
         env:
           # MyST silently ignores `base_url` in myst.yml — only this env var
           # works. See docs/cicd-conventions.md.

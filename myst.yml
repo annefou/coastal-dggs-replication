@@ -17,6 +17,9 @@ project:
     - file: nanopubs/README.md
 site:
   title: "coastal-dggs-replication"
+  # Pinned: the default is the newest theme, which mystmd 1.9.1 (pixi.lock) does not
+  # support, and the build then hangs instead of failing. Bump the two together.
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
 # IMPORTANT: do NOT set base_url here — MyST silently ignores the key.
 # BASE_URL is set in .github/workflows/jupyter-book.yml as an env var on the
 # `myst build` step, derived from the GitHub repo name. See
