@@ -14,7 +14,7 @@ Atomic, Independent, Declarative, Absolute. One empirical finding. Must end with
 > _If your draft AIDA contains "and" linking two distinct findings, split into two AIDA nanopubs._
 
 ```
-Changing scale in a hexagonal Discrete Global Grid System by truncating the cell index assigns data to a parent cell that does not contain the original coordinate.
+Changing scale in an aperture-7 hexagonal Discrete Global Grid System by truncating the cell index can assign data to a parent cell that does not contain the original coordinate.
 ```
 
 <!-- field: topic -->

@@ -63,7 +63,7 @@ whole
 **Quoted Text** (textarea, required) — the **verbatim** sentence from the paper naming *this* area. Character-for-character from the PDF; never paraphrase. Each location needs its own quote.
 
 ```
-
+Lastly, the H3 implementation is used to convert, aggregate, scale and interpolate actual coastal temperature data for data-rich Tampa Bay, Florida.
 ```
 
 <!-- field: quotation-end -->
@@ -77,14 +77,14 @@ whole
 **Short ID for location** (text input, required) — slug for the URI suffix (lowercase, hyphenated), unique per location. E.g. `sado-estuary`, `westerschelde`, `amazon-basin`.
 
 ```
-
+tampa-bay
 ```
 
 <!-- field: location-label -->
 **Area name** (text input, required) — human-readable name as the paper frames it. E.g. `Sado Estuary, Portugal`. Typing this into the form's **location search** geocodes it and fills the geometry.
 
 ```
-
+Tampa Bay, Florida
 ```
 
 <!-- field: geometry -->
@@ -105,7 +105,7 @@ coverage
 **Comment** (textarea, required) — one or two sentences on **how the quoted text supports** this being the coverage. Grounded in the paper, no new claims.
 
 ```
-
+The sentence names Tampa Bay, Florida as the area whose coastal temperature data the paper converts, aggregates, scales and interpolates. The methods section adds that the estuary is taken as defined by the NCCA survey program.
 ```
 
 ### Location B *(duplicate the block above for each further distinct site; delete if only one location)*

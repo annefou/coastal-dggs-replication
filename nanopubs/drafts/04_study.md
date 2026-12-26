@@ -52,9 +52,9 @@ Replicated in full: that a DGGS is an effective framework for aggregating coasta
 scales of existing reporting frameworks, and the efficiency claim about moving between scales.
 The latter is the sharper target, because Bousquin publishes a figure for it that can be met
 directly. Aperture-7 hexagons are not congruent between scales, so 14.375 percent of a parent's
-area is non-congruent with its children, and truncating the index moved 5 percent of Tampa Bay's
-assignments relative to re-indexing the coordinates. He rules index-based scaling out for
-dggridR's aperture-4 entirely, at about 43 percent.
+area is non-congruent with its children, and truncating the index changed 97 hexagon assignments
+in Tampa Bay relative to re-indexing the coordinates, 5 percent of the 1904 hexagons at scale 10.
+He rules index-based scaling out for dggridR's aperture-4 entirely, at about 43 percent.
 
 Replicated in part: that a DGGS can network units across the land-sea interface, for the marine
 side only. Open water, passages across shared cell edges, and connected basins are demonstrated

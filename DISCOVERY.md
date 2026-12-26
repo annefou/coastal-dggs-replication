@@ -49,8 +49,9 @@ scaling costs, because aperture-7 hexagons are **not congruent between scales**:
 > "14.375% of the area of a parent scale unit is non-congruent with units of a child"
 
 That is 7 percent of child area outside the parent and 7 percent of parent area outside the
-children. Truncating the index moved **5 percent of Tampa Bay's assignments** relative to
-re-indexing the coordinates. dggridR's aperture-4 is worse, about **43 percent** of child area
+children. Truncating the index changed **97 hexagon assignments in Tampa Bay, 5 percent of
+the 1904 hexagons at scale 10**, relative to re-indexing the coordinates. That counts hexagons,
+not observations. dggridR's aperture-4 is worse, about **43 percent** of child area
 outside the parent, which is why he rules index-based scaling out for it entirely. His stated
 remedy is to re-index from coordinates at each scale: the expensive path.
 
@@ -121,8 +122,8 @@ taken from the live templates on 26 December 2026, not from memory.
 **The AIDA was split to satisfy atomicity.** The first version joined three findings with "and",
 which `CLAUDE.md` forbids. What is in the draft is the scale-change finding alone:
 
-> Changing scale in a hexagonal Discrete Global Grid System by truncating the cell index assigns
-> data to a parent cell that does not contain the original coordinate.
+> Changing scale in an aperture-7 hexagonal Discrete Global Grid System by truncating the cell
+> index can assign data to a parent cell that does not contain the original coordinate.
 
 A **second AIDA, on a separate Claim**, is still needed for the connectivity criterion. A
 candidate, not yet refined:

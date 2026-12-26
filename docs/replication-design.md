@@ -62,7 +62,8 @@ aperture-7 hexagons are **not congruent between scales**:
 > "14.375% of the area of a parent scale unit is non-congruent with units of a child"
 
 That is 7 percent of child area outside the parent and 7 percent of parent area outside the
-children. Truncating the index moved **5 percent of Tampa Bay's assignments** relative to
+children. Truncating the index changed **97 hexagon assignments in Tampa Bay, 5 percent of
+the 1904 hexagons at scale 10**, relative to
 re-indexing the coordinates. dggridR's aperture-4 is worse, about **43 percent** of child area
 outside the parent, which is why he rules index-based scaling out for it entirely. His stated
 remedy is to re-index from coordinates at each scale: the expensive path.

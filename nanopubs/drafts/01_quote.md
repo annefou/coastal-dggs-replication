@@ -35,10 +35,10 @@ Verbatim from the paper PDF in `paper/`. Character-for-character. ≤ 500 chars 
 > _Read the PDF first. Don't paraphrase from memory. See `docs/verify-before-drafting.md`._
 
 ```
-
+One source is the non-congruence of the aperture-7 hexagon units between scales when data is scaled by truncation, as it allows data to be assigned to a parent hexagon that does not overlap the original coordinate point (Fig. 8).
 ```
 
-Character count: ___ / 500.
+Character count: 229 / 500. Source: `paper/bousquin-2021.pdf`, PDF page 10, section 3.4.
 
 <!-- field: quotation-end -->
 ### End of quotation (optional - use when quoting beginning and end of a longer passage, max. 500 characters) (textarea, optional)
@@ -57,7 +57,7 @@ phrase here. Leave empty for a single short quote.
 Why this quote matters and what the replication tests. Connect the paper's claim to the work this repo does. Don't repeat the quote.
 
 ```
-
+Hierarchical indexing is a key attraction of a Discrete Global Grid System: a coarser cell is found by shortening the index, without returning to the coordinates. This sentence states the cost for aperture-7 hexagons. Because children do not nest exactly in their parent, the shortcut can place an observation in a cell that does not contain it. Cheap scale change and exact scale change are therefore different operations in such a grid, which matters wherever data are reported at several scales.
 ```
 
 ## Publication note
