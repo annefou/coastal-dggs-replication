@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "coastal-dggs-replication",
-  "description": "Replicating Bousquin 2021 with HEALPix on WGS84 instead of H3 and dggridR, measured against the paper's own 14.375 percent non-congruence figure for index-based scale change.",
+  "description": "Replication of the scale-change finding of Bousquin (2021): whether truncating a cell index to reach a coarser scale puts data in the wrong cell. Tested for H3 and for HEALPix (NESTED, WGS84) on OBIS positions in the Celtic Sea and on uniform random points.",
   "version": "0.1.0",
   "dateCreated": "2026-12-26",
   "dateModified": "2026-12-26",

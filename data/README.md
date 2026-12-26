@@ -8,29 +8,10 @@ Every replication must be self-contained: a user clones the repo and runs `snake
 
 ## Where data comes from
 
-The first notebook (`notebooks/01_data_download.py`) is responsible for fetching all inputs. Common patterns:
+| File | Source | Written by |
+|---|---|---|
+| `raw/obis_celtic_sea_2020h1.parquet` | OBIS API, 11W to 4W, 48N to 53N, January to June 2020 | `notebooks/01_data_download.py` |
+| `raw/sources.json` | The query, retrieval date, SHA-256 and contributing datasets | `notebooks/01_data_download.py` |
+| `clean/sites.parquet` | Unique coordinates with their number of records | `notebooks/02_data_clean.py` |
 
-- **Zenodo** — `requests.get(...)` against the record's file URL.
-- **GBIF** — `pygbif` to issue an occurrence download, mint a download DOI, and pin it in the notebook output.
-- **Copernicus Climate Data Store** — `cdsapi`, with credentials in `~/.cdsapirc`.
-- **Copernicus Marine Service** — `copernicusmarine`, with credentials at `~/.copernicusmarine/.copernicusmarine-credentials` (created from secrets in CI; `copernicusmarine login` is interactive only).
-- **Destination Earth** — `polytope-client` or `earthkit-data`, with DestinE Data Lake credentials.
-- **Direct URLs** — figshare, paper supplementary materials.
-
-For each dataset, record in the notebook:
-1. The exact URL or query.
-2. The DOI of the dataset (or the download DOI minted at fetch time).
-3. The license under which it is reused.
-4. Any preprocessing applied before the cleaned artefact lands in `data/clean/`.
-
-## Required credentials
-
-If your replication uses a credentialled API, document the credential setup at the top of `notebooks/01_data_download.py`, including:
-
-- Where the user gets the credential (URL).
-- Where it lives on disk (or which env var Claude expects).
-- The corresponding GitHub Actions secret name(s) for CI.
-
-## CI cache
-
-Large downloads (>100 MB) should be cached in GitHub Actions via `actions/cache@v4`. See `.github/workflows/ci.yml` for the pattern.
+No credentials are needed. OBIS mints no DOI for a query, so each contributing dataset is cited instead, in `results/obis_datasets.csv`.

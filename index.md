@@ -4,11 +4,24 @@
 >
 > Reference paper: [10.1016/j.envsoft.2021.105210](https://doi.org/10.1016/j.envsoft.2021.105210)
 
-This repository is a self-contained replication of the headline claim from the reference paper above. It produces:
+## Result
 
-- A reproducible computational pipeline (Snakefile + notebooks).
-- A FORRT-tagged nanopublication chain on the [Science Live platform](https://platform.sciencelive4all.org), documenting the claim, the replication design, and the outcome with full provenance.
-- A Zenodo-archived release (source + container image) with a citable DOI.
+Discrete global grids let you move data to a coarser scale by shortening the cell index, without going back to the coordinates. Bousquin (2021, section 3.4) reports that with aperture-7 hexagons this can put data in a cell that does not contain it. This study tests that in a new region with new data, and adds HEALPix, a grid whose cells nest exactly.
+
+| Points placed in the wrong cell, one step coarser | H3 (resolution 11 to 10) | HEALPix (depth 17 to 16) |
+|---|---|---|
+| 1,000,000 uniform random points | 7.2% | 0 |
+| 1,790 OBIS sites, Celtic Sea | 7.2% | 0 |
+
+**The finding holds.** The H3 share agrees with the 7% of child area outside the parent that the paper derives from geometry. HEALPix gives zero, as exact nesting implies. The paper's own remedy, re-indexing the coordinates at the new scale, avoids the error in H3.
+
+![Share of points in the wrong cell after truncating the index, for H3 and HEALPix](figures/main_result.png)
+
+**Scope.** One region (11W to 4W, 48N to 53N) and one finding. The paper's Tampa Bay analysis is not re-run, and its results on neighbours, networking and data integration are not tested. The paper's "5%" counts hexagons, so it should not be compared with the percentages above.
+
+## Data
+
+Positions come from [OBIS](https://obis.org), January to June 2020, downloaded by the first notebook. No account is needed. OBIS is a live database, so a later run may return slightly different records. The raw records are not redistributed here, because some contributing datasets are licensed for non-commercial use only. Every dataset is listed with its citation and licence in [`results/obis_datasets.csv`](results/obis_datasets.csv).
 
 ## Quick start
 
@@ -27,7 +40,7 @@ docker run --rm ghcr.io/annefou/coastal-dggs-replication:latest
 
 ## Structure
 
-- `paper/` — the source paper PDF (drop yours in there).
+- `paper/` — the source paper PDF.
 - `notebooks/` — jupytext `.py` notebooks that drive the pipeline.
 - `data/` — downloaded by `notebooks/01_data_download.py`, never committed.
 - `nanopubs/` — drafts of the FORRT chain field-by-field, plus the published-URI registry.
@@ -36,11 +49,12 @@ docker run --rm ghcr.io/annefou/coastal-dggs-replication:latest
 
 ## Nanopublication chain
 
-The published chain is listed in [`nanopubs/PUBLISHED.md`](nanopubs/PUBLISHED.md). Each step links to its viewer URL on the Science Live platform.
+The six steps are drafted in `nanopubs/drafts/` and not published yet. Their URIs will be listed in [`nanopubs/PUBLISHED.md`](nanopubs/PUBLISHED.md).
 
 ## Citation
 
-If you use this work, please cite both:
+If you use this work, please cite:
 
 - This software: [`CITATION.cff`](CITATION.cff) → DOI [{{ZENODO_DOI}}]({{ZENODO_DOI}}).
+- The OBIS datasets: `results/obis_datasets.csv`.
 - The original paper: [10.1016/j.envsoft.2021.105210](https://doi.org/10.1016/j.envsoft.2021.105210).

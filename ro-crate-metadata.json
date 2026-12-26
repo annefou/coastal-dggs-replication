@@ -2,43 +2,198 @@
   "@context": "https://w3id.org/ro/crate/1.2/context",
   "@graph": [
     {
-      "@type": "CreativeWork",
-      "@id": "ro-crate-metadata.json",
-      "conformsTo": [
-        { "@id": "https://w3id.org/ro/crate/1.2" },
-        { "@id": "https://w3id.org/ro/wfrun/process/0.5" },
-        { "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0" }
+      "@id": "./",
+      "@type": "Dataset",
+      "datePublished": "2026-12-26",
+      "hasPart": [
+        {
+          "@id": "Snakefile"
+        },
+        {
+          "@id": "notebooks/01_data_download.py"
+        },
+        {
+          "@id": "notebooks/02_data_clean.py"
+        },
+        {
+          "@id": "notebooks/03_analysis.py"
+        },
+        {
+          "@id": "notebooks/04_figures.py"
+        },
+        {
+          "@id": "pixi.toml"
+        },
+        {
+          "@id": "Dockerfile"
+        },
+        {
+          "@id": "results/obis_datasets.csv"
+        },
+        {
+          "@id": "results/scale_change.csv"
+        },
+        {
+          "@id": "results/summary.csv"
+        },
+        {
+          "@id": "figures/main_result.png"
+        },
+        {
+          "@id": "https://obis.org"
+        }
       ],
-      "about": { "@id": "./" }
+      "mainEntity": {
+        "@id": "Snakefile"
+      },
+      "name": "coastal-dggs-replication",
+      "description": "Replication of the scale-change finding of Bousquin (2021): whether truncating a cell index to reach a coarser scale puts data in the wrong cell. Tested for H3 and for HEALPix (NESTED, WGS84) on OBIS positions in the Celtic Sea and on uniform random points.",
+      "author": {
+        "@id": "https://orcid.org/0000-0002-1784-2920"
+      },
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT"
+      },
+      "version": "0.1.0",
+      "keywords": [
+        "replication",
+        "reproducibility",
+        "FORRT",
+        "nanopublication",
+        "Science-Live",
+        "discrete global grid",
+        "H3",
+        "HEALPix"
+      ],
+      "codeRepository": "https://github.com/annefou/coastal-dggs-replication",
+      "publisher": {
+        "@id": "https://orcid.org/0000-0002-1784-2920"
+      },
+      "citation": {
+        "@id": "https://doi.org/10.1016/j.envsoft.2021.105210"
+      }
     },
     {
-      "@id": "./",
-      "@type": ["Dataset", "ResearchObject"],
-      "name": "coastal-dggs-replication",
-      "description": "Replicating Bousquin 2021 with HEALPix on WGS84 instead of H3 and dggridR, measured against the paper's own 14.375 percent non-congruence figure for index-based scale change.",
-      "datePublished": "2026-12-26",
-      "license": { "@id": "https://spdx.org/licenses/MIT" },
-      "publisher": { "@id": "https://orcid.org/0000-0002-1784-2920" },
-      "author": [{ "@id": "https://orcid.org/0000-0002-1784-2920" }],
-      "mainEntity": { "@id": "Snakefile" },
-      "hasPart": [
-        { "@id": "Snakefile" },
-        { "@id": "pixi.toml" },
-        { "@id": "pixi.lock" },
-        { "@id": "Dockerfile" },
-        { "@id": "notebooks/01_data_download.py" },
-        { "@id": "notebooks/02_data_clean.py" },
-        { "@id": "notebooks/03_analysis.py" },
-        { "@id": "notebooks/04_figures.py" },
-        { "@id": "paper/" },
-        { "@id": "data/" },
-        { "@id": "results/" },
-        { "@id": "figures/" },
-        { "@id": "nanopubs/PUBLISHED.md" }
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.2"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "https://w3id.org/workflowhub/workflow-ro-crate#snakemake",
+      "@type": "ComputerLanguage",
+      "name": "Snakemake",
+      "version": "9.21.0",
+      "url": {
+        "@id": "https://snakemake.readthedocs.io/"
+      }
+    },
+    {
+      "@id": "Snakefile",
+      "@type": [
+        "File",
+        "SoftwareSourceCode",
+        "ComputationalWorkflow"
       ],
-      "citation": [
-        { "@id": "https://doi.org/10.1016/j.envsoft.2021.105210" }
-      ]
+      "name": "Snakefile",
+      "description": "Replication pipeline (Snakemake): download, clean, analyse, figures.",
+      "programmingLanguage": {
+        "@id": "https://w3id.org/workflowhub/workflow-ro-crate#snakemake"
+      },
+      "encodingFormat": "text/x-snakemake",
+      "contentSize": "1849"
+    },
+    {
+      "@id": "notebooks/01_data_download.py",
+      "@type": "File",
+      "name": "notebooks/01_data_download.py",
+      "description": "Notebook 01_data_download (jupytext)",
+      "encodingFormat": "text/x-python",
+      "contentSize": "5357"
+    },
+    {
+      "@id": "notebooks/02_data_clean.py",
+      "@type": "File",
+      "name": "notebooks/02_data_clean.py",
+      "description": "Notebook 02_data_clean (jupytext)",
+      "encodingFormat": "text/x-python",
+      "contentSize": "1372"
+    },
+    {
+      "@id": "notebooks/03_analysis.py",
+      "@type": "File",
+      "name": "notebooks/03_analysis.py",
+      "description": "Notebook 03_analysis (jupytext)",
+      "encodingFormat": "text/x-python",
+      "contentSize": "5221"
+    },
+    {
+      "@id": "notebooks/04_figures.py",
+      "@type": "File",
+      "name": "notebooks/04_figures.py",
+      "description": "Notebook 04_figures (jupytext)",
+      "encodingFormat": "text/x-python",
+      "contentSize": "1426"
+    },
+    {
+      "@id": "pixi.toml",
+      "@type": "File",
+      "name": "pixi.toml",
+      "description": "Pixi manifest: declared dependencies",
+      "encodingFormat": "application/toml",
+      "contentSize": "5649"
+    },
+    {
+      "@id": "Dockerfile",
+      "@type": "File",
+      "name": "Dockerfile",
+      "description": "Container build specification",
+      "encodingFormat": "text/plain",
+      "contentSize": "723"
+    },
+    {
+      "@id": "results/obis_datasets.csv",
+      "@type": "File",
+      "name": "results/obis_datasets.csv",
+      "description": "Result table obis_datasets",
+      "encodingFormat": "text/csv",
+      "contentSize": "11869"
+    },
+    {
+      "@id": "results/scale_change.csv",
+      "@type": "File",
+      "name": "results/scale_change.csv",
+      "description": "Result table scale_change",
+      "encodingFormat": "text/csv",
+      "contentSize": "2277"
+    },
+    {
+      "@id": "results/summary.csv",
+      "@type": "File",
+      "name": "results/summary.csv",
+      "description": "Result table summary",
+      "encodingFormat": "text/csv",
+      "contentSize": "543"
+    },
+    {
+      "@id": "figures/main_result.png",
+      "@type": "File",
+      "name": "figures/main_result.png",
+      "description": "Figure main_result",
+      "encodingFormat": "image/png",
+      "contentSize": "69474"
+    },
+    {
+      "@id": "https://obis.org",
+      "@type": "File",
+      "description": "OBIS occurrence records, Celtic Sea, January to June 2020 (25 contributing datasets, cited in results/obis_datasets.csv)",
+      "encodingFormat": "text/html",
+      "sdDatePublished": "2026-12-26",
+      "name": "OBIS occurrence records, Celtic Sea, January to June 2020 (25 contributing datasets, cited in results/obis_datasets.csv)"
     },
     {
       "@id": "https://orcid.org/0000-0002-1784-2920",
@@ -47,93 +202,25 @@
       "affiliation": "LifeWatch ERIC"
     },
     {
-      "@id": "Snakefile",
-      "@type": ["File", "SoftwareSourceCode", "ComputationalWorkflow"],
-      "name": "Replication pipeline",
-      "description": "Snakemake workflow orchestrating data download, cleaning, analysis, and figure generation.",
-      "programmingLanguage": { "@id": "https://w3id.org/workflowhub/workflow-ro-crate#snakemake" },
-      "input": [{ "@id": "paper/" }, { "@id": "pixi.toml" }, { "@id": "pixi.lock" }],
-      "output": [{ "@id": "results/" }, { "@id": "figures/" }, { "@id": "nanopubs/PUBLISHED.md" }]
-    },
-    {
-      "@id": "https://w3id.org/workflowhub/workflow-ro-crate#snakemake",
-      "@type": "ComputerLanguage",
-      "name": "Snakemake",
-      "url": "https://snakemake.readthedocs.io/"
-    },
-    {
-      "@id": "pixi.toml",
-      "@type": ["File", "ConfigurationFile"],
-      "name": "Pixi workspace manifest (declared dependencies, features, tasks)",
-      "encodingFormat": "application/toml"
-    },
-    {
-      "@id": "pixi.lock",
-      "@type": ["File", "ConfigurationFile"],
-      "name": "Pixi per-platform lockfile (every package pinned to an exact build hash)",
-      "encodingFormat": "application/yaml"
-    },
-    {
-      "@id": "Dockerfile",
-      "@type": ["File", "ConfigurationFile"],
-      "name": "Container build specification",
-      "encodingFormat": "text/x-dockerfile"
-    },
-    {
-      "@id": "notebooks/01_data_download.py",
-      "@type": ["File", "SoftwareSourceCode", "Notebook"],
-      "name": "01 — Data download",
-      "programmingLanguage": "Python"
-    },
-    {
-      "@id": "notebooks/02_data_clean.py",
-      "@type": ["File", "SoftwareSourceCode", "Notebook"],
-      "name": "02 — Data clean",
-      "programmingLanguage": "Python"
-    },
-    {
-      "@id": "notebooks/03_analysis.py",
-      "@type": ["File", "SoftwareSourceCode", "Notebook"],
-      "name": "03 — Analysis",
-      "programmingLanguage": "Python"
-    },
-    {
-      "@id": "notebooks/04_figures.py",
-      "@type": ["File", "SoftwareSourceCode", "Notebook"],
-      "name": "04 — Figures",
-      "programmingLanguage": "Python"
-    },
-    {
-      "@id": "paper/",
-      "@type": "Dataset",
-      "name": "Source paper PDF (drop yours here)"
-    },
-    {
-      "@id": "data/",
-      "@type": "Dataset",
-      "name": "Downloaded input data (gitignored; populated by 01_data_download.py)"
-    },
-    {
-      "@id": "results/",
-      "@type": "Dataset",
-      "name": "Analysis output artefacts"
-    },
-    {
-      "@id": "figures/",
-      "@type": "Dataset",
-      "name": "Curated figures used in the Jupyter Book"
-    },
-    {
-      "@id": "nanopubs/PUBLISHED.md",
-      "@type": ["File", "TextObject"],
-      "name": "Registry of published FORRT nanopub URIs",
-      "description": "URIs of the published Quote / AIDA / FORRT Claim / Replication Study / Replication Outcome / CiTO Citation steps."
+      "@id": "https://spdx.org/licenses/MIT",
+      "@type": "CreativeWork",
+      "name": "MIT License",
+      "description": "MIT licence for the code."
     },
     {
       "@id": "https://doi.org/10.1016/j.envsoft.2021.105210",
       "@type": "ScholarlyArticle",
-      "name": "Discrete Global Grid Systems as scalable geospatial frameworks for characterizing coastal environments",
-      "datePublished": "2021"
+      "name": "Discrete Global Grid Systems as scalable geospatial frameworks for characterizing coastal environments"
+    },
+    {
+      "@id": "https://w3id.org/ro/crate/1.2",
+      "@type": "CreativeWork",
+      "name": "https://w3id.org/ro/crate/1.2"
+    },
+    {
+      "@id": "https://snakemake.readthedocs.io/",
+      "@type": "CreativeWork",
+      "name": "Snakemake documentation"
     }
   ]
 }

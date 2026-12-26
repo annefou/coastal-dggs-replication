@@ -17,6 +17,7 @@ rule all:
     input:
         f"{FIGURES}/main_result.png",
         f"{RESULTS}/summary.csv",
+        f"{RESULTS}/obis_datasets.csv",
 
 
 # ---------- 01: Data download ----------
@@ -25,6 +26,7 @@ rule all:
 rule data_download:
     output:
         f"{DATA}/raw/obis_celtic_sea_2020h1.parquet",
+        f"{RESULTS}/obis_datasets.csv",
     log:
         f"{RESULTS}/logs/01_data_download.log",
     shell:

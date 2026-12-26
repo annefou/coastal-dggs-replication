@@ -4,7 +4,7 @@
   "chain_shape": "paper-rooted",
   "source": {
     "repository": "https://github.com/annefou/coastal-dggs-replication",
-    "commit": "559b077007b8cda9e7c9074e9d632dad41dd01e2",
+    "commit": "c7bfc8a6eee0e0b9b1bb51d5ce36d0241e0feacc",
     "figure": "figures/main_result.png"
   },
   "steps": [

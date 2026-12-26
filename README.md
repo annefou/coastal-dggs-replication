@@ -14,9 +14,22 @@
 > **Discrete Global Grid Systems as scalable geospatial frameworks for characterizing coastal environments** — replication study.
 > Reference paper: [10.1016/j.envsoft.2021.105210](https://doi.org/10.1016/j.envsoft.2021.105210)
 
-This is a self-contained replication of the headline claim of the reference paper. It produces a reproducible computational pipeline, a Zenodo-archived release with a citable DOI, and a FORRT-tagged nanopublication chain on the [Science Live platform](https://platform.sciencelive4all.org).
+This repository holds a reproducible pipeline and the drafts of a FORRT nanopublication chain for the [Science Live platform](https://platform.sciencelive4all.org). The chain is not published yet.
 
----
+## Result
+
+Discrete global grids let you move data to a coarser scale by shortening the cell index, without going back to the coordinates. Bousquin (2021, section 3.4) reports that with aperture-7 hexagons this can put data in a cell that does not contain it. This study tests that in a new region with new data, and adds HEALPix, a grid whose cells nest exactly.
+
+| Points placed in the wrong cell, one step coarser | H3 (resolution 11 to 10) | HEALPix (depth 17 to 16) |
+|---|---|---|
+| 1,000,000 uniform random points | 7.2% | 0 |
+| 1,790 OBIS sites, Celtic Sea | 7.2% | 0 |
+
+**The finding holds.** The H3 share agrees with the 7% of child area outside the parent that the paper derives from geometry. HEALPix gives zero, as exact nesting implies. The paper's own remedy, re-indexing the coordinates at the new scale, avoids the error in H3.
+
+![Share of points in the wrong cell after truncating the index, for H3 and HEALPix](figures/main_result.png)
+
+**Scope.** One region (11W to 4W, 48N to 53N) and one finding. The paper's Tampa Bay analysis is not re-run, and its results on neighbours, networking and data integration are not tested. The paper's "5%" counts hexagons, so it should not be compared with the percentages above.
 
 ## Quick start
 
@@ -37,16 +50,9 @@ docker run --rm ghcr.io/annefou/coastal-dggs-replication:latest
 
 The Jupyter Book version is at <https://annefou.github.io/coastal-dggs-replication/>.
 
-## Built from a template
+## Data
 
-This repository was created from [`sciencelivehub/forrt-replication-template`](https://github.com/sciencelivehub/forrt-replication-template). The template ships an operating manual for AI assistants ([`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)), domain conventions ([`DOMAIN.md`](DOMAIN.md)), and reference docs (`docs/`) so that an AI working only inside this repository can guide a researcher from "paper PDF + GitHub repo" to "published FORRT chain + Zenodo DOI" with no other context.
-
-If you are reading this in a fresh fork, run [`/init-template`](.claude/skills/init-template/SKILL.md) inside Claude Code to substitute the placeholder tokens with your details. (For other AI tools, see [`docs/ai-portability.md`](docs/ai-portability.md).)
-
-After `/init-template`, do these one-time setup steps to enable the full CI/CD path:
-
-- **Enable GitHub Pages** at *Settings → Pages → Source: GitHub Actions*. Until enabled, the Jupyter Book build runs but the deploy step is skipped (CI stays green).
-- All three workflows share one **readiness guard** (`.github/actions/check-ready`). Before `/init-template` runs, the `.template-uninitialised` sentinel makes them skip with an informative `::notice::` (badges stay green); `/init-template` deletes the sentinel, which activates them. They also skip while `notebooks/*.py` are still scaffolds (Phase 2). **Once you've published a nanopub chain** (real URIs in `nanopubs/PUBLISHED.md`), a skip is treated as a bug and **fails the run loudly** — so a finished replication can't sit on silently-green-but-empty CI.
+Positions come from [OBIS](https://obis.org), January to June 2020, downloaded by the first notebook. No account is needed. OBIS is a live database, so a later run may return slightly different records. The raw records are not redistributed here, because some contributing datasets are licensed for non-commercial use only. Every dataset is listed with its citation and licence in [`results/obis_datasets.csv`](results/obis_datasets.csv).
 
 ## Repository structure
 
@@ -69,56 +75,28 @@ After `/init-template`, do these one-time setup steps to enable the full CI/CD p
 ├── notebooks/                  # jupytext .py pipeline (01–04)
 ├── nanopubs/                   # FORRT chain drafts + published-URI registry
 ├── docs/                       # reference material
+├── results/                    # result tables and the OBIS dataset citations
 ├── figures/                    # curated figures used in the Jupyter Book
 ├── .github/workflows/          # CI, Jupyter Book, Docker
 └── .claude/                    # Claude Code agents, skills, sandbox config
 ```
 
-## What you get
-
-This template bakes in conventions that took multiple replications to discover. By using it, you inherit:
-
-- **FAIR4RS conformance** — see [`docs/fair4rs-checklist.md`](docs/fair4rs-checklist.md) for the principle-by-principle mapping.
-- **Self-contained data downloads** — the first notebook fetches everything; no manual data prep.
-- **`pixi.toml` + `pixi.lock` as single source of truth** — local dev, Docker, and CI all install the same per-platform-pinned env.
-- **`prefix-dev/setup-pixi`-based CI** — caches the env, runs the pipeline with `pixi run`, executes notebooks via a glob, fails fast on a stale lockfile.
-- **Jupyter Book deployment** — auto-deploys to GitHub Pages with `BASE_URL` set correctly. (Don't put `base_url` in `myst.yml` — MyST silently ignores it.)
-- **Docker + GHCR + Zenodo image archival** — `release` trigger pushes to GHCR and (optionally) archives to Zenodo for long-term preservation.
-- **RO-Crate packaging** — the entire repo is a navigable Research Object via `ro-crate-metadata.json` (RO-Crate 1.2), generated from `CITATION.cff` + the nanopub ledger, validated in CI, and deposited in ROHub with one command (`docs/ro-crate.md`, `docs/rohub-deposit.md`).
-- **Six-step FORRT chain workspace** — `nanopubs/drafts/` has a field-by-field skeleton for each step. `nanopubs/PUBLISHED.md` is the URI registry.
-- **Layered AI guidance** — `CLAUDE.md` (universal) + `DOMAIN.md` (swappable per field) + `USER_PREFERENCES.md` (per-user). See [`docs/ai-portability.md`](docs/ai-portability.md) for non-Claude AI tools.
-- **Sandbox by default** — `.claude/settings.json` denies file ops outside the repo, so a fresh AI session can't accidentally read `~/.ssh/` or write to `/etc/`.
-
-## The six FORRT chain steps
-
-A complete FORRT chain has six steps published on [platform.sciencelive4all.org](https://platform.sciencelive4all.org):
+## Nanopublication chain
 
 ```
-Quote-with-comment  →  AIDA  →  FORRT Claim  →  Replication Study  →  Replication Outcome  →  CiTO Citation
+Quote  →  AIDA  →  FORRT Claim  →  Replication Study  →  Replication Outcome  →  CiTO Citation (confirms)
 ```
 
-(For question-rooted chains with no upstream paper, replace step 1 with PICO or PCC. See [`docs/chain-decision-tree.md`](docs/chain-decision-tree.md).)
-
-Drafts live in [`nanopubs/drafts/`](nanopubs/drafts/) field-by-field. Published URIs go into [`nanopubs/PUBLISHED.md`](nanopubs/PUBLISHED.md).
-
-Optional further layers:
-
-- **Research Software nanopub** — for reusable upstream tools (not demo repos). See [`docs/forrt-form-fields.md`](docs/forrt-form-fields.md) § Research Software.
-- **Research Synthesis nanopub** — when this chain is part of a multi-chain story. See [`docs/forrt-form-fields.md`](docs/forrt-form-fields.md) § Research Synthesis.
-
-## After publishing
-
-When the chain is live and the FAIR4RS checklist is green, drafting an announcement post is the next step. See [`docs/announcement-template.md`](docs/announcement-template.md) for the structural template (vision-piece-first; the worked replication is the payoff, not the lead).
-
-For lower-level nanopub work — retraction, superseding, batch publishing — see [`docs/programmatic-nanopubs.md`](docs/programmatic-nanopubs.md).
+Drafts are in [`nanopubs/drafts/`](nanopubs/drafts/). Published URIs will be listed in [`nanopubs/PUBLISHED.md`](nanopubs/PUBLISHED.md).
 
 ## Citation
 
-If you use this work, please cite both:
+If you use this work, please cite:
 
 - This software: [`CITATION.cff`](CITATION.cff) → DOI [{{ZENODO_DOI}}]({{ZENODO_DOI}})
+- The OBIS datasets: [`results/obis_datasets.csv`](results/obis_datasets.csv)
 - The original paper: [10.1016/j.envsoft.2021.105210](https://doi.org/10.1016/j.envsoft.2021.105210)
 
 ## Acknowledgements
 
-This repository was built from [`sciencelivehub/forrt-replication-template`](https://github.com/sciencelivehub/forrt-replication-template), part of the [Science Live platform](https://platform.sciencelive4all.org). The template is licensed MIT and contributions (especially new domain flavours under [`docs/domain-flavours/`](docs/domain-flavours/)) are welcome.
+This repository was built from [`sciencelivehub/forrt-replication-template`](https://github.com/sciencelivehub/forrt-replication-template), part of the [Science Live platform](https://platform.sciencelive4all.org).

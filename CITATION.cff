@@ -2,6 +2,7 @@ cff-version: 1.2.0
 title: "coastal-dggs-replication"
 message: "If you use this software, please cite it as below."
 type: software
+abstract: "Replication of the scale-change finding of Bousquin (2021): whether truncating a cell index to reach a coarser scale puts data in the wrong cell. Tested for H3 and for HEALPix (NESTED, WGS84) on OBIS positions in the Celtic Sea and on uniform random points."
 authors:
   - family-names: "Fouilloux"
     given-names: "Anne"
@@ -37,6 +38,9 @@ keywords:
   - FORRT
   - nanopublication
   - Science-Live
+  - discrete global grid
+  - H3
+  - HEALPix
 references:
   - type: article
     title: "Discrete Global Grid Systems as scalable geospatial frameworks for characterizing coastal environments"
@@ -45,3 +49,9 @@ references:
         given-names: "Justin"
     year: "2021"
     doi: "10.1016/j.envsoft.2021.105210"
+  - type: database
+    title: "OBIS occurrence records, Celtic Sea, January to June 2020 (25 contributing datasets, cited in results/obis_datasets.csv)"
+    authors:
+      - name: "Ocean Biodiversity Information System"
+    url: "https://obis.org"
+    date-accessed: "2026-12-26"

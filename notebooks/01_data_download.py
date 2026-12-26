@@ -99,20 +99,35 @@ print(f"{len(records):,} records from {records['dataset_id'].nunique()} datasets
 # ## Source log
 #
 # OBIS asks that each contributing dataset be cited, so their titles, citations and
-# licence statements are kept alongside the query.
+# licence statements are kept alongside the query and in `results/obis_datasets.csv`.
+# Where a dataset gives no citation, one is compiled from its listed creators, title
+# and URL, and marked as compiled.
 
 
 # %%
+def compiled_citation(meta: dict) -> str:
+    """Creators, title and URL, for a dataset that states no citation of its own."""
+    names = []
+    for contact in meta.get("contacts") or []:
+        if contact.get("type") == "creator":
+            person = " ".join(filter(None, (contact.get("givenname"), contact.get("surname"))))
+            names.append((person or contact.get("organization") or "").strip())
+    creators = "; ".join(dict.fromkeys(filter(None, names))) or "Creator not stated"
+    return f"{creators}. {meta.get('title')}. {meta.get('url')}"
+
+
 def dataset_entry(dataset_id: str) -> dict:
     with requests.Session() as session:
         found = get_json(session, f"dataset/{dataset_id}")["results"]
     meta = found[0] if found else {}
+    stated = (meta.get("citation") or "").strip()
     return {
         "id": dataset_id,
         "title": meta.get("title"),
         "url": meta.get("url"),
-        "citation": meta.get("citation"),
-        "license": meta.get("intellectualrights"),
+        "citation": stated or compiled_citation(meta),
+        "citation_source": "publisher" if stated else "compiled from OBIS metadata",
+        "license": " ".join((meta.get("intellectualrights") or "not stated").split()),
     }
 
 
@@ -131,4 +146,11 @@ source = {
     "datasets": datasets,
 }
 (RAW_DIR / "sources.json").write_text(json.dumps({"sources": [source]}, indent=2))
-pd.DataFrame(datasets)[["title", "license"]]
+
+table = pd.DataFrame(datasets)
+table.insert(1, "records", table["id"].map(records["dataset_id"].value_counts()))
+RESULTS = Path("../results")
+RESULTS.mkdir(exist_ok=True)
+table = table.sort_values("records", ascending=False)
+table.to_csv(RESULTS / "obis_datasets.csv", index=False)
+table[["title", "records", "citation_source", "license"]]
