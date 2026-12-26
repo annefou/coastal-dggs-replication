@@ -131,7 +131,11 @@ candidate, not yet refined:
 > A Discrete Global Grid System connects flows across the land-sea interface by indexing the cells
 > adjacent to a coastal catchment.
 
-Expected CiTO relation: **`qualifies`**. Not `confirms`, because the scale-change cost is real and
+**CiTO relation for this chain: `confirms`**, decided 26 December 2026 once it was narrowed to scale
+change: H3 behaves as the paper says, on new data. The reasoning below was written for the broader
+comparison and now applies to the second Claim.
+
+Expected CiTO relation for the broader comparison: **`qualifies`**. Not `confirms`, because the scale-change cost is real and
 HEALPix avoids it; not `disputes`, because Bousquin's findings stand as measured. His
 neighbour-identification result is explicitly **not contested**: H3 is the most isotropic of the
 three grids tested, and the replication says so.

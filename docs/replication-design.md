@@ -184,7 +184,8 @@ the coastline, which Natural Earth supplies in the public domain.
    independent data and method, which ours is: different grid family, region and data.
 5. **Write the atomic claim.** Now possible, and it should be about scale change rather than
    adjacency, since that is where the paper publishes a number we can beat exactly.
-6. The expected CiTO relation is **`qualifies`**, not `confirms` or `disputes`: H3's advantage on
+6. **Superseded for the first chain, which is narrowed to scale change and uses `confirms`; see
+   `DISCOVERY.md`.** For the broader comparison, the expected CiTO relation is **`qualifies`**, not `confirms` or `disputes`: H3's advantage on
    neighbours is real and should stand, and the contribution is that the comparison omitted a grid
    for which index-based scaling is exact, and omitted the lon/lat baseline that most real data
    actually uses.

@@ -23,7 +23,8 @@ Changing scale in an aperture-7 hexagonal Discrete Global Grid System by truncat
 Predefined topic vocabulary — list the labels you intend to pick from the dropdown.
 
 ```
-
+discrete global grid
+hexagonal tiling
 ```
 
 <!-- field: project -->

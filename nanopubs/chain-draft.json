@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "kind": "forrt-chain-draft",
+  "chain_shape": "paper-rooted",
+  "source": {
+    "repository": "https://github.com/annefou/coastal-dggs-replication",
+    "commit": "559b077007b8cda9e7c9074e9d632dad41dd01e2",
+    "figure": "figures/main_result.png"
+  },
+  "steps": [
+    {
+      "step": "01_quote",
+      "template_key": "ANNOTATE_QUOTATION",
+      "template_uri": "https://w3id.org/np/RA24onqmqTMsraJ7ypYFOuckmNWpo4Zv5gsLqhXt7xYPU",
+      "prefill": {
+        "paper": "10.1016/j.envsoft.2021.105210",
+        "quotation": "One source is the non-congruence of the aperture-7 hexagon units between scales when data is scaled by truncation, as it allows data to be assigned to a parent hexagon that does not overlap the original coordinate point (Fig. 8).",
+        "comment": "Hierarchical indexing is a key attraction of a Discrete Global Grid System: a coarser cell is found by shortening the index, without returning to the coordinates. This sentence states the cost for aperture-7 hexagons. Because children do not nest exactly in their parent, the shortcut can place an observation in a cell that does not contain it. Cheap scale change and exact scale change are therefore different operations in such a grid, which matters wherever data are reported at several scales."
+      },
+      "provenance": {
+        "paper": "CITATION.cff",
+        "quotation": "nanopubs/drafts/01_quote.md",
+        "comment": "nanopubs/drafts/01_quote.md"
+      },
+      "published_uri": null
+    },
+    {
+      "step": "02_aida",
+      "template_key": "AIDA_SENTENCE",
+      "template_uri": "https://w3id.org/np/RALmXhDw3rHcMveTgbv8VtWxijUHwnSqhCmtJFIPKWVaA",
+      "prefill": {
+        "aida": "Changing scale in an aperture-7 hexagonal Discrete Global Grid System by truncating the cell index can assign data to a parent cell that does not contain the original coordinate.",
+        "topic": [
+          {
+            "uri": "http://www.wikidata.org/entity/Q25303673",
+            "label": "discrete global grid"
+          },
+          {
+            "uri": "http://www.wikidata.org/entity/Q3063631",
+            "label": "hexagonal tiling"
+          }
+        ],
+        "st4": [
+          {
+            "publication": "https://doi.org/10.1016/j.envsoft.2021.105210"
+          }
+        ]
+      },
+      "provenance": {
+        "aida": "nanopubs/drafts/02_aida.md",
+        "topic": "nanopubs/drafts/02_aida.md + Wikidata",
+        "st4": "nanopubs/drafts/02_aida.md"
+      },
+      "published_uri": null
+    },
+    {
+      "step": "03_claim",
+      "template_key": "FORRT_CLAIM",
+      "template_uri": "https://w3id.org/np/RAZWyM8D16ya3S1zhCvrG1f0iSpd9-8onVWp0FTvvX7LQ",
+      "prefill": {
+        "claim": "aperture-7-index-truncation-misassignment",
+        "label": "Index truncation in aperture-7 hexagonal grids can misassign data between scales",
+        "forrtType": "https://w3id.org/sciencelive/o/terms/data_quality-FORRT-Claim",
+        "source": "https://doi.org/10.1016/j.envsoft.2021.105210"
+      },
+      "provenance": {
+        "claim": "nanopubs/drafts/03_claim.md",
+        "label": "nanopubs/drafts/03_claim.md",
+        "forrtType": "nanopubs/drafts/03_claim.md",
+        "source": "CITATION.cff"
+      },
+      "manual": [
+        "forrtType"
+      ],
+      "published_uri": null
+    },
+    {
+      "step": "04_study",
+      "template_key": "FORRT_REPLICATION",
+      "template_uri": "https://w3id.org/np/RAuLEjPp-4dTvPwMkfHggTto1CgjIftiGRAgHlyeEonjQ",
+      "prefill": {
+        "study": "coastal-dggs-healpix-replication",
+        "label": "Changing scale by cell index in H3 and HEALPix: a Celtic Sea replication of Bousquin (2021)",
+        "type": "https://w3id.org/sciencelive/o/terms/Replication-Study",
+        "scope": "One finding from section 3.4 of Bousquin (2021): that changing scale in an aperture-7 hexagonal grid by truncating the cell index can assign data to a parent cell that does not contain the original coordinate. The paper tests this in Tampa Bay by moving sample sites from H3 resolution 11 to resolution 10, and derives the geometric non-congruence behind it.\n\nIn scope: whether the same effect appears in H3 for a different region and different data, and whether it appears in HEALPix, a grid the paper did not test and whose cells nest exactly.\n\nOut of scope: matching hexagon areas to existing reporting frameworks, networking units across the land-sea interface, line and grid data, interpolation, dggridR, and computational cost. The paper's finding that H3 identifies neighbours efficiently is not tested or contested.",
+        "methodology": "Positions are OBIS occurrence records for the Celtic Sea and surrounding coasts, 11W to 4W and 48N to 53N, January to June 2020, reduced to unique coordinates (sites). A second sample of one million points, drawn uniformly by area over the same box with a fixed seed, measures the geometry independently of where people sampled.\n\nEach point is indexed at a fine scale and then given a coarser cell in two ways: by truncating the fine cell's index, and by indexing the original coordinates again at the coarser scale. A point counts as changed when the two cells differ.\n\nThis is done for H3 (h3-py), from resolution 11 to each of resolutions 10 to 6, and for HEALPix in NESTED ordering on the WGS84 ellipsoid (healpix-geo), from depth 17 to each of depths 16 to 10, where truncation is a two-bit shift per level. Depth 17 is close to H3 resolution 11 in cell area.\n\nReported for each scale: the share of points changed, the share of records changed, the number of occupied fine cells holding a changed point, and the number of coarse cells whose point count comes out wrong. The code is in notebooks/01 to 04 and runs through the Snakefile.",
+        "deviation": "The region and data differ: Celtic Sea OBIS occurrence positions replace Tampa Bay water temperature sites from the Water Quality Portal. The Tampa Bay analysis is not re-run.\n\nHEALPix is added. The paper compared H3 and dggridR, and did not index-scale dggridR's aperture-4 hexagons. dggridR is not tested here.\n\nThe paper reports the number of hexagon assignments changed. Here the main measure is the share of points changed, so the two percentages are not directly comparable. Uniform random points are added so that the geometric share can be compared with the paper's own geometric figure.\n\nThe paper covers one step, resolution 11 to 10. Larger jumps from the same fine scale are added.\n\nH3 uses h3-py 4 rather than 3.6.4, whose h3_to_parent is now named cell_to_parent.",
+        "keywordSelection": [
+          {
+            "uri": "http://www.wikidata.org/entity/Q25303673",
+            "label": "discrete global grid"
+          },
+          {
+            "uri": "http://www.wikidata.org/entity/Q5629401",
+            "label": "HEALPix"
+          },
+          {
+            "uri": "http://www.wikidata.org/entity/Q3063631",
+            "label": "hexagonal tiling"
+          },
+          {
+            "uri": "http://www.wikidata.org/entity/Q81499",
+            "label": "Celtic Sea"
+          }
+        ],
+        "disciplineSelection": {
+          "uri": "http://www.wikidata.org/entity/Q918779",
+          "label": "geoinformatics"
+        }
+      },
+      "provenance": {
+        "study": "nanopubs/drafts/04_study.md",
+        "label": "nanopubs/drafts/04_study.md",
+        "type": "nanopubs/drafts/04_study.md",
+        "scope": "nanopubs/drafts/04_study.md",
+        "methodology": "nanopubs/drafts/04_study.md",
+        "deviation": "nanopubs/drafts/04_study.md",
+        "keywordSelection": "nanopubs/drafts/04_study.md + Wikidata",
+        "disciplineSelection": "nanopubs/drafts/04_study.md + Wikidata"
+      },
+      "manual": [
+        "type"
+      ],
+      "published_uri": null
+    },
+    {
+      "step": "05_outcome",
+      "template_key": "FORRT_REPLICATION_OUTCOME",
+      "template_uri": "https://w3id.org/np/RA2zljn0Nw9SadppOyxZoh-_Rxosslrq-vYG-p9SttnJE",
+      "prefill": {
+        "outcome": "coastal-dggs-index-scaling-outcome",
+        "label": "Index truncation misassigns points in H3 and not in HEALPix: Celtic Sea outcome",
+        "date": "2026-12-26",
+        "validationStatus": "https://w3id.org/sciencelive/o/terms/Validated",
+        "conclusion": "The claim holds in a new region with new data. Moving from H3 resolution 11 to resolution 10 by truncating the index placed 7.2 percent of uniformly drawn points in a parent cell that does not contain them. This agrees with the 7 percent of child area outside the parent that Bousquin (2021) derived from the geometry. Real occurrence sites in the Celtic Sea gave the same share, 7.2 percent.\n\nThe effect does not extend to every hierarchical grid. In HEALPix with NESTED ordering on the WGS84 ellipsoid, truncating the index and re-indexing the coordinates gave the same cell for every point. This is what exact nesting implies, so it confirms the implementation and is not a surprising result. The misassignment therefore comes from cells that do not nest, not from scaling by index as such.",
+        "evidence": "H3 resolution 11 to 10, truncated parent against re-indexed coordinates:\n- Uniform points: 71,598 of 1,000,000 changed cell (7.16 percent).\n- OBIS sites: 129 of 1,790 changed cell (7.21 percent), carrying 5.98 percent of the records.\n- 118 of 1,574 occupied resolution 11 cells held at least one changed site. The number of sites came out wrong in 223 resolution 10 cells, where 1,436 are occupied when coordinates are re-indexed.\n\nH3 resolution 11 to each of 9, 8, 7 and 6: between 6.13 and 6.55 percent of uniform points and between 5.75 and 8.60 percent of sites changed cell, so the error did not accumulate steadily.\n\nHEALPix depth 17 to each of 16 to 10: 0 of 1,000,000 uniform points and 0 of 1,790 sites changed cell.\n\nAll values are in results/scale_change.csv.",
+        "confidenceLevel": "https://w3id.org/sciencelive/o/terms/HighConfidence",
+        "limitations": "One region was tested, 11W to 4W and 48N to 53N. H3 cells vary in shape and size over the globe, so the share may differ elsewhere.\n\nThe paper's 5 percent counts changed hexagon assignments and the percentages here count points, so the two should not be compared. The agreement is with the paper's geometric figure. Its Tampa Bay analysis was not re-run.\n\nThe sites are unique coordinates of occurrence records, which cluster where people sampled. Only 1,410 of the 21,321 records state a position uncertainty, with a median of 100 m, and 62 percent of those exceed the 76 m edge of a resolution 10 cell. At this scale such records may be in the wrong cell whichever grid or method is used. The uniform points do not have this problem.\n\nOBIS is a live database, so a later download may return slightly different records. The uniform sample has a fixed seed and does not depend on it.\n\nOnly assignment was tested, not computing cost, neighbour finding or the effect on a later analysis. As the paper notes, re-indexing the coordinates at the new scale avoids the error in H3."
+      },
+      "provenance": {
+        "outcome": "nanopubs/drafts/05_outcome.md",
+        "label": "nanopubs/drafts/05_outcome.md",
+        "date": "CITATION.cff",
+        "validationStatus": "nanopubs/drafts/05_outcome.md",
+        "conclusion": "nanopubs/drafts/05_outcome.md",
+        "evidence": "nanopubs/drafts/05_outcome.md",
+        "confidenceLevel": "nanopubs/drafts/05_outcome.md",
+        "limitations": "nanopubs/drafts/05_outcome.md"
+      },
+      "manual": [
+        "validationStatus",
+        "confidenceLevel"
+      ],
+      "published_uri": null
+    },
+    {
+      "step": "06_citation",
+      "template_key": "CITATION_CITO",
+      "template_uri": "https://w3id.org/np/RA43F9EoOuzF0xoNUnCMNyFsfIqlsuWDdPHCnN0wCdCAw",
+      "prefill": {
+        "st02": [
+          {
+            "cites": "http://purl.org/spar/cito/confirms",
+            "cited": "https://doi.org/10.1016/j.envsoft.2021.105210"
+          }
+        ]
+      },
+      "provenance": {
+        "st02": "cites = nanopubs/drafts/06_citation.md; cited = nanopubs/drafts/06_citation.md"
+      },
+      "published_uri": null
+    }
+  ],
+  "carry_forward": [
+    {
+      "from": "01_quote",
+      "into": "02_aida",
+      "field": "project"
+    },
+    {
+      "from": "02_aida",
+      "into": "03_claim",
+      "field": "aida"
+    },
+    {
+      "from": "03_claim",
+      "into": "04_study",
+      "field": "claim"
+    },
+    {
+      "from": "04_study",
+      "into": "05_outcome",
+      "field": "study"
+    },
+    {
+      "from": "05_outcome",
+      "into": "06_citation",
+      "field": "work"
+    }
+  ]
+}

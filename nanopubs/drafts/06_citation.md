@@ -34,7 +34,7 @@ Write the chosen type in the block below (a vocabulary label such as `cites as a
 > **Note:** `replicates` is NOT in the Science Live dropdown (despite existing in upstream CiTO). When citing a notebook/tutorial that was directly reused, use **`credits`** instead.
 
 ```
-
+confirms
 ```
 
 ##### DOI or other URL of the cited work (text input)

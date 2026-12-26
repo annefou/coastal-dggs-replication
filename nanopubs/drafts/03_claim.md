@@ -12,7 +12,7 @@
 Slug becomes part of the nanopub URI. Use kebab-case.
 
 ```
-
+aperture-7-index-truncation-misassignment
 ```
 
 <!-- field: label -->
@@ -21,7 +21,7 @@ Slug becomes part of the nanopub URI. Use kebab-case.
 A descriptive title (not a sentence). Used for searches/discovery.
 
 ```
-
+Index truncation in aperture-7 hexagonal grids can misassign data between scales
 ```
 
 <!-- field: aida -->
@@ -42,7 +42,7 @@ Pick one. See `docs/claim-type-vocabulary.md` for the seven options and how to c
 
 - [ ] computational performance (Computational & Performance)
 - [ ] data governance (access control, licensing, FAIR compliance)
-- [ ] data quality (preprocessing, validation, normalization)
+- [x] data quality (preprocessing, validation, normalization)
 - [ ] descriptive pattern (distribution, trend, proportion)
 - [ ] model performance (accuracy, F1 score, evaluation metrics)
 - [ ] scalability (Computational & Performance)
