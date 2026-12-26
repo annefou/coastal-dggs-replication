@@ -14,7 +14,7 @@ Atomic, Independent, Declarative, Absolute. One empirical finding. Must end with
 > _If your draft AIDA contains "and" linking two distinct findings, split into two AIDA nanopubs._
 
 ```
-
+Changing scale in a hexagonal Discrete Global Grid System by truncating the cell index assigns data to a parent cell that does not contain the original coordinate.
 ```
 
 <!-- field: topic -->
@@ -53,8 +53,7 @@ DOIs/URLs of datasets that ground the AIDA claim.
 
 DOIs/URLs of publications that support the AIDA claim — e.g. peer-reviewed methods papers, or the original paper if not already cited via the Quote.
 
-- _DOI 1: ___
-- _DOI 2: ___
+- 10.1016/j.envsoft.2021.105210 (the paper being replicated; also carried by the Quote in step 01)
 
 > **Known platform bug (2026-04-26):** if both *Supported by datasets* AND *Supported by other publications* are populated and publishing fails, fall back to publishing this AIDA via Nanodash. The URI namespace becomes `https://w3id.org/np/...` (still valid and citable).
 
