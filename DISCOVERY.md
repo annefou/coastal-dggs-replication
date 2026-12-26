@@ -180,6 +180,24 @@ Keeping them here too, because each is silent or near-silent and two have alread
    (`10.1559/152304003100011090`), verdict Validated / HighConfidence, CiTO `extends`. Its
    `limitations` field names the open parts verbatim, and this replication closes two of them.
 5. Reuse the measurements above rather than recomputing them.
+6. **Once `notebooks/` exists, add a test that the three healpix-geo traps cannot recur in our
+   own code.** The upstream template now checks that its *docs* teach a real API
+   (`scripts/check_doc_apis.py`, ScienceLiveHub/forrt-replication-template#48 and #49), but that
+   is maintainer tooling for the template's docs and was deliberately **not** copied here: its CI
+   job is hard-guarded to the template repo, so it would never run, and the pixi environment it
+   needs would add roughly 3,900 lines to an already 14,000-line lockfile for nothing.
+
+   The traps bite in the replication's own code, not in docs that are now correct and static, so
+   guard them there instead. Roughly fifteen lines over the notebooks:
+
+   - every `lonlat_to_healpix` and `healpix_to_lonlat` call passes `ellipsoid="WGS84"` -- omitting
+     it does not raise, it silently returns a different cell
+   - every `healpix_to_lonlat` result is wrapped before it meets anything specified in
+     [-180, 180), because the function returns [0, 360)
+   - no call passes `level=`; the parameter is `depth`
+
+   This is the check that would have caught the `ices.py` bug in `healpix-connector`, which cost a
+   day precisely because nothing raised.
 
 ## Standing constraints
 
