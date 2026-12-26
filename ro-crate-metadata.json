@@ -46,7 +46,7 @@
       "mainEntity": {
         "@id": "Snakefile"
       },
-      "name": "coastal-dggs-replication",
+      "name": "Changing scale by cell index in H3 and HEALPix: a replication of Bousquin (2021)",
       "description": "Replication of the scale-change finding of Bousquin (2021): whether truncating a cell index to reach a coarser scale puts data in the wrong cell. Tested for H3 and for HEALPix (NESTED, WGS84) on OBIS positions in the Celtic Sea and on uniform random points.",
       "author": {
         "@id": "https://orcid.org/0000-0002-1784-2920"
