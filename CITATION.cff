@@ -12,26 +12,9 @@ repository-code: "https://github.com/annefou/coastal-dggs-replication"
 license: MIT
 version: "0.1.0"
 date-released: "2026-12-26"
-# Identifiers below are recorded AUTOMATICALLY on each release by
-# .github/workflows/release-identifiers.yml — don't fill them in by hand.
-#
-# `doi:` is the CONCEPT DOI: it means "cite this project" and deliberately
-# resolves to whatever version is latest. That floating behaviour is correct
-# HERE and wrong in a nanopub — see scripts/set_release_identifiers.py.
-#
-# (This used to say "run /init-template again or edit by hand". /init-template
-# deletes itself as its final step, so by the time a DOI existed the skill it
-# named was gone and "edit by hand" was the only path left. Two repos built from
-# this template then recorded the version DOI two different ways — one a
-# structured identifier, one a prose comment. Hence the automation.)
-doi: "{{ZENODO_DOI}}"
-identifiers:
-  - type: doi
-    value: "{{ZENODO_DOI}}"
-    description: "Concept DOI (resolves to the latest version) — cite the project"
-  # On release, the workflow adds:
-  #   - type: doi   value: <version DOI>  "Version DOI for vX.Y.Z — pins this exact release; cite this from nanopubs"
-  #   - type: swh   value: swh:1:rev:<commit>;origin=<repo>  "Software Heritage ID of the vX.Y.Z source tree"
+# `doi:` (the concept DOI) and `identifiers:` (version DOI, Software Heritage ID) are
+# added on each release by .github/workflows/release-identifiers.yml. They are left out
+# until then: a placeholder is not a valid DOI and makes this file invalid.
 keywords:
   - replication
   - reproducibility
