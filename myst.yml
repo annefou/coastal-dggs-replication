@@ -14,7 +14,7 @@ project:
     - file: notebooks/02_data_clean.ipynb
     - file: notebooks/03_analysis.ipynb
     - file: notebooks/04_figures.ipynb
-    - file: nanopubs/README.md
+    - file: nanopubs/PUBLISHED.md
 site:
   title: "coastal-dggs-replication"
   # Pinned: the default is the newest theme, which mystmd 1.9.1 (pixi.lock) does not

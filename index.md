@@ -49,7 +49,18 @@ docker run --rm ghcr.io/annefou/coastal-dggs-replication:latest
 
 ## Nanopublication chain
 
-The six steps are drafted in `nanopubs/drafts/` and not published yet. Their URIs will be listed in [`nanopubs/PUBLISHED.md`](nanopubs/PUBLISHED.md).
+The six steps are published on Science Live as a signed chain; the URI registry is [`nanopubs/PUBLISHED.md`](nanopubs/PUBLISHED.md).
+
+<iframe src="https://platform.sciencelive4all.org/np/?uri=https://w3id.org/sciencelive/np/RApT4Cz6Z_dPKDEYcs9T4_eM3n3t03iAbHy9GR7rM8dTQ" width="100%" height="450"></iframe>
+
+The CiTO citation above links this replication's Outcome to the paper with the relation **confirms**. The full chain, in order:
+
+1. [Quote-with-comment](https://platform.sciencelive4all.org/np/?uri=https://w3id.org/sciencelive/np/RAYtCS1ceY5rzSK09xy9QukR3U9ki8xDBj9xMseORZwaA)
+2. [AIDA sentence](https://platform.sciencelive4all.org/np/?uri=https://w3id.org/sciencelive/np/RAyvsuB3cu7XZVaood1-T1M9QA1pTugZ4QXvhBjvMgI84)
+3. [FORRT claim](https://platform.sciencelive4all.org/np/?uri=https://w3id.org/sciencelive/np/RAojnxnourg_cMlA-LDJoWF1TEXhGO6KapZHMJPPJi26s)
+4. [FORRT replication study](https://platform.sciencelive4all.org/np/?uri=https://w3id.org/sciencelive/np/RAQkUIz73R-M9yqSdpJtV2S5uGBWVHpfTPskhAIHn6-5M)
+5. [FORRT replication outcome](https://platform.sciencelive4all.org/np/?uri=https://w3id.org/sciencelive/np/RATOL2lR7WaddekHJyZNANEaOxohI74K4-jNSTg5axWNM)
+6. [CiTO citation](https://platform.sciencelive4all.org/np/?uri=https://w3id.org/sciencelive/np/RApT4Cz6Z_dPKDEYcs9T4_eM3n3t03iAbHy9GR7rM8dTQ)
 
 ## Citation
 
