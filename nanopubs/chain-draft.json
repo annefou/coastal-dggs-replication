@@ -4,7 +4,7 @@
   "chain_shape": "paper-rooted",
   "source": {
     "repository": "https://github.com/annefou/coastal-dggs-replication",
-    "commit": "c7bfc8a6eee0e0b9b1bb51d5ce36d0241e0feacc",
+    "commit": "0598060258d4ff0382ed2234a7a265463cb85211",
     "figure": "figures/main_result.png"
   },
   "steps": [
@@ -36,8 +36,8 @@
             "label": "discrete global grid"
           },
           {
-            "uri": "http://www.wikidata.org/entity/Q3063631",
-            "label": "hexagonal tiling"
+            "uri": "http://www.wikidata.org/entity/Q83043",
+            "label": "hexagon"
           }
         ],
         "st4": [
@@ -130,6 +130,7 @@
       "prefill": {
         "outcome": "coastal-dggs-index-scaling-outcome",
         "label": "Index truncation misassigns points in H3 and not in HEALPix: Celtic Sea outcome",
+        "repo": "https://doi.org/10.5281/zenodo.25869105",
         "date": "2026-12-26",
         "validationStatus": "https://w3id.org/sciencelive/o/terms/Validated",
         "conclusion": "The claim holds in a new region with new data. Moving from H3 resolution 11 to resolution 10 by truncating the index placed 7.2 percent of uniformly drawn points in a parent cell that does not contain them. This agrees with the 7 percent of child area outside the parent that Bousquin (2021) derived from the geometry. Real occurrence sites in the Celtic Sea gave the same share, 7.2 percent.\n\nThe effect does not extend to every hierarchical grid. In HEALPix with NESTED ordering on the WGS84 ellipsoid, truncating the index and re-indexing the coordinates gave the same cell for every point. This is what exact nesting implies, so it confirms the implementation and is not a surprising result. The misassignment therefore comes from cells that do not nest, not from scaling by index as such.",
@@ -140,6 +141,7 @@
       "provenance": {
         "outcome": "nanopubs/drafts/05_outcome.md",
         "label": "nanopubs/drafts/05_outcome.md",
+        "repo": "CITATION.cff",
         "date": "CITATION.cff",
         "validationStatus": "nanopubs/drafts/05_outcome.md",
         "conclusion": "nanopubs/drafts/05_outcome.md",
