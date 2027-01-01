@@ -24,7 +24,7 @@ Predefined topic vocabulary — list the labels you intend to pick from the drop
 
 ```
 discrete global grid
-hexagonal tiling
+hexagon
 ```
 
 <!-- field: project -->
