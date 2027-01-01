@@ -14,7 +14,7 @@
 > **Discrete Global Grid Systems as scalable geospatial frameworks for characterizing coastal environments** — replication study.
 > Reference paper: [10.1016/j.envsoft.2021.105210](https://doi.org/10.1016/j.envsoft.2021.105210)
 
-This repository holds a reproducible pipeline and the drafts of a FORRT nanopublication chain for the [Science Live platform](https://platform.sciencelive4all.org). The chain is not published yet.
+This repository holds a reproducible pipeline and the published FORRT nanopublication chain for the [Science Live platform](https://platform.sciencelive4all.org). The chain is live; its URIs are registered in [`nanopubs/PUBLISHED.md`](nanopubs/PUBLISHED.md).
 
 ## Result
 
@@ -87,7 +87,7 @@ Positions come from [OBIS](https://obis.org), January to June 2020, downloaded b
 Quote  →  AIDA  →  FORRT Claim  →  Replication Study  →  Replication Outcome  →  CiTO Citation (confirms)
 ```
 
-Drafts are in [`nanopubs/drafts/`](nanopubs/drafts/). Published URIs will be listed in [`nanopubs/PUBLISHED.md`](nanopubs/PUBLISHED.md).
+The chain is published; its URIs are registered in [`nanopubs/PUBLISHED.md`](nanopubs/PUBLISHED.md). The field-by-field drafts remain in [`nanopubs/drafts/`](nanopubs/drafts/) for provenance.
 
 ## Citation
 
