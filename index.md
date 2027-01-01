@@ -55,6 +55,6 @@ The six steps are drafted in `nanopubs/drafts/` and not published yet. Their URI
 
 If you use this work, please cite:
 
-- This software: [`CITATION.cff`](CITATION.cff) → DOI [{{ZENODO_DOI}}]({{ZENODO_DOI}}).
+- This software: [`CITATION.cff`](CITATION.cff) → DOI [10.5281/zenodo.25869104](https://doi.org/10.5281/zenodo.25869104).
 - The OBIS datasets: `results/obis_datasets.csv`.
 - The original paper: [10.1016/j.envsoft.2021.105210](https://doi.org/10.1016/j.envsoft.2021.105210).

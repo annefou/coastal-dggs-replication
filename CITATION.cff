@@ -4,10 +4,10 @@ message: "If you use this software, please cite it as below."
 type: software
 abstract: "Replication of the scale-change finding of Bousquin (2021): whether truncating a cell index to reach a coarser scale puts data in the wrong cell. Tested for H3 and for HEALPix (NESTED, WGS84) on OBIS positions in the Celtic Sea and on uniform random points."
 authors:
-  - family-names: "Fouilloux"
-    given-names: "Anne"
-    orcid: "https://orcid.org/0000-0002-1784-2920"
-    affiliation: "LifeWatch ERIC"
+- family-names: "Fouilloux"
+  given-names: "Anne"
+  orcid: "https://orcid.org/0000-0002-1784-2920"
+  affiliation: "LifeWatch ERIC"
 repository-code: "https://github.com/annefou/coastal-dggs-replication"
 license: MIT
 version: "0.1.0"
@@ -16,25 +16,36 @@ date-released: "2026-12-26"
 # added on each release by .github/workflows/release-identifiers.yml. They are left out
 # until then: a placeholder is not a valid DOI and makes this file invalid.
 keywords:
-  - replication
-  - reproducibility
-  - FORRT
-  - nanopublication
-  - Science-Live
-  - discrete global grid
-  - H3
-  - HEALPix
+- replication
+- reproducibility
+- FORRT
+- nanopublication
+- Science-Live
+- discrete global grid
+- H3
+- HEALPix
 references:
-  - type: article
-    title: "Discrete Global Grid Systems as scalable geospatial frameworks for characterizing coastal environments"
-    authors:
-      - family-names: "Bousquin"
-        given-names: "Justin"
-    year: "2021"
-    doi: "10.1016/j.envsoft.2021.105210"
-  - type: database
-    title: "OBIS occurrence records, Celtic Sea, January to June 2020 (25 contributing datasets, cited in results/obis_datasets.csv)"
-    authors:
-      - name: "Ocean Biodiversity Information System"
-    url: "https://obis.org"
-    date-accessed: "2026-12-26"
+- type: article
+  title: "Discrete Global Grid Systems as scalable geospatial frameworks for characterizing coastal environments"
+  authors:
+  - family-names: "Bousquin"
+    given-names: "Justin"
+  year: "2021"
+  doi: "10.1016/j.envsoft.2021.105210"
+- type: database
+  title: "OBIS occurrence records, Celtic Sea, January to June 2020 (25 contributing datasets, cited in results/obis_datasets.csv)"
+  authors:
+  - name: "Ocean Biodiversity Information System"
+  url: "https://obis.org"
+  date-accessed: "2026-12-26"
+doi: 10.5281/zenodo.25869104
+identifiers:
+- type: doi
+  value: 10.5281/zenodo.25869104
+  description: Concept DOI (resolves to the latest version) — cite the project
+- type: doi
+  value: 10.5281/zenodo.25869105
+  description: Version DOI for v0.1.0 — pins this exact release; cite this from nanopubs
+- type: swh
+  value: swh:1:rev:32b96afb020a816a4cae26914daffd96834a745c;origin=https://github.com/annefou/coastal-dggs-replication
+  description: Software Heritage ID of the v0.1.0 source tree

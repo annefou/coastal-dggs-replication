@@ -8,14 +8,21 @@
   "dateModified": "2026-12-26",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/annefou/coastal-dggs-replication",
-  "identifier": "{{ZENODO_DOI}}",
-  "@id": "{{ZENODO_DOI}}",
+  "identifier": [
+    "https://doi.org/10.5281/zenodo.25869104",
+    "https://doi.org/10.5281/zenodo.25869105",
+    "swh:1:rev:32b96afb020a816a4cae26914daffd96834a745c;origin=https://github.com/annefou/coastal-dggs-replication"
+  ],
+  "@id": "https://doi.org/10.5281/zenodo.25869104",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "Python",
     "version": "3.12"
   },
-  "operatingSystem": ["Linux", "macOS"],
+  "operatingSystem": [
+    "Linux",
+    "macOS"
+  ],
   "author": [
     {
       "@type": "Person",

@@ -41,6 +41,9 @@
         },
         {
           "@id": "https://obis.org"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.25869105"
         }
       ],
       "mainEntity": {
@@ -68,6 +71,15 @@
       "codeRepository": "https://github.com/annefou/coastal-dggs-replication",
       "publisher": {
         "@id": "https://orcid.org/0000-0002-1784-2920"
+      },
+      "identifier": {
+        "@id": "#version-doi"
+      },
+      "sameAs": {
+        "@id": "https://doi.org/10.5281/zenodo.25869104"
+      },
+      "isBasedOn": {
+        "@id": "swh:1:rev:32b96afb020a816a4cae26914daffd96834a745c;origin=https://github.com/annefou/coastal-dggs-replication"
       },
       "citation": {
         "@id": "https://doi.org/10.1016/j.envsoft.2021.105210"
@@ -192,7 +204,7 @@
       "@type": "File",
       "description": "OBIS occurrence records, Celtic Sea, January to June 2020 (25 contributing datasets, cited in results/obis_datasets.csv)",
       "encodingFormat": "text/html",
-      "sdDatePublished": "2026-12-26",
+      "sdDatePublished": "2027-01-01",
       "name": "OBIS occurrence records, Celtic Sea, January to June 2020 (25 contributing datasets, cited in results/obis_datasets.csv)"
     },
     {
@@ -206,6 +218,34 @@
       "@type": "CreativeWork",
       "name": "MIT License",
       "description": "MIT licence for the code."
+    },
+    {
+      "@id": "#version-doi",
+      "@type": "PropertyValue",
+      "name": "Version DOI",
+      "propertyID": "https://registry.identifiers.org/registry/doi",
+      "value": "10.5281/zenodo.25869105",
+      "url": "https://doi.org/10.5281/zenodo.25869105"
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.25869105",
+      "@type": "CreativeWork",
+      "name": "Release v0.1.0 (Zenodo version DOI)",
+      "description": "Archived release: full source tree, results and figures.",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT"
+      }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.25869104",
+      "@type": "CreativeWork",
+      "name": "Concept DOI (all versions, Zenodo)"
+    },
+    {
+      "@id": "swh:1:rev:32b96afb020a816a4cae26914daffd96834a745c;origin=https://github.com/annefou/coastal-dggs-replication",
+      "@type": "CreativeWork",
+      "name": "Source code of v0.1.0 (Software Heritage)",
+      "codeRepository": "https://github.com/annefou/coastal-dggs-replication"
     },
     {
       "@id": "https://doi.org/10.1016/j.envsoft.2021.105210",
